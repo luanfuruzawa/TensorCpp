@@ -128,31 +128,3 @@ public:
         return sumBias;
     }
 };
-int main(){
-    std::cout << "Matriz" << "\n";
-    Tensor t(3, 3, {-2,  4, -1, 0, -5,  3, 6, -3,  2});
-    t.printMatrix();
-    std::cout << "Transposta" << "\n";
-    Tensor t_transposta = t.transpose();
-    t_transposta.printMatrix();
-    std::cout << "Multiplicadas" << "\n";
-    Tensor multiplicada = t*t_transposta;
-    multiplicada.printMatrix();
-    std::cout << "Subtraidas" << "\n";
-    Tensor subtraida = t-t_transposta;
-    subtraida.printMatrix();
-    std::cout << "Multiplicação por escalar" << "\n";
-    double scalar = 3;
-    Tensor multiplicada_por_escalar = t*scalar;
-    multiplicada_por_escalar.printMatrix();
-    std::cout << "Multiplicacao elemento por elemento" << "\n";
-    Tensor elementoporElemento = t.multElementByElement(t_transposta);
-    elementoporElemento.printMatrix();
-    std::cout << "Nao linearizacao" << "\n";
-    Tensor naoLinear = t.nonLinearization();
-    naoLinear.printMatrix();
-    std::cout << "Matriz aleatoria" <<"\n";
-    Tensor random = Tensor(3,3).randomMatrix();
-    random.printMatrix();
-    return 0;
-}   
