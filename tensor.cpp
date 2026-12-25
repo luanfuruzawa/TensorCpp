@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <stdexcept>
+#include <random>
 
 void printMatrix(int rows, int cols, std::vector<double> data);
 class Tensor
@@ -88,14 +89,48 @@ public:
         for(int i = 0; i<data.size(); i++){
             if(data[i]<0){
                 result.data[i]=0.0;
+            }else{
+                result.data[i]=data[i];
             }
         }
         return result;
     }
+    Tensor randomMatrix()const{
+        double limit = std::sqrt(6.0 / rows);
+        std::random_device rd;
+        std::mt19937 gen(rd());
+        std::uniform_real_distribution<double> dist(-limit, limit);
+        Tensor random(rows, cols);
+        for(int i = 0; i<data.size(); i++){
+            random.data[i] = dist(gen);
+        }
+        return random;
+    }
+    Tensor sumColumns()const{
+        Tensor columnsSummed(1,cols);
+        for(int i = 0; i<rows; i++){
+            for(int j = 0; j<cols; j++){
+                columnsSummed.data[j]+=data[i*cols + j];
+            }
+        }
+        return columnsSummed;
+    }
+    Tensor addBias(const Tensor& bias)const{
+         if (bias.rows != 1 || bias.cols != cols) {
+            throw std::invalid_argument("Bias must be 1 x cols");
+        }
+        Tensor sumBias(rows,cols);
+        for(int i = 0; i<rows; i++){
+            for (int j =0; j<cols;j++){
+                sumBias.data[i*cols + j]=data[i*cols + j] + bias.data[j];
+            }
+        }
+        return sumBias;
+    }
 };
 int main(){
     std::cout << "Matriz" << "\n";
-    Tensor t(3, 3, {1, 2, 3, 4, 5, 6, 7, 8, 9});
+    Tensor t(3, 3, {-2,  4, -1, 0, -5,  3, 6, -3,  2});
     t.printMatrix();
     std::cout << "Transposta" << "\n";
     Tensor t_transposta = t.transpose();
@@ -113,5 +148,11 @@ int main(){
     std::cout << "Multiplicacao elemento por elemento" << "\n";
     Tensor elementoporElemento = t.multElementByElement(t_transposta);
     elementoporElemento.printMatrix();
+    std::cout << "Nao linearizacao" << "\n";
+    Tensor naoLinear = t.nonLinearization();
+    naoLinear.printMatrix();
+    std::cout << "Matriz aleatoria" <<"\n";
+    Tensor random = Tensor(3,3).randomMatrix();
+    random.printMatrix();
     return 0;
-}
+}   
