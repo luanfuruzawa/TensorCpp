@@ -33,10 +33,10 @@ public:
         }
     }
     Tensor transpose()const{
-        Tensor trasposed(rows, cols);
+        Tensor trasposed(cols,rows);
         for(int i = 0; i< rows; i++){
             for(int j = 0; j< cols; j++){
-                trasposed.data[j*cols + i] = data[i*cols + j];
+                trasposed.data[j*rows + i] = data[i*cols + j];
             }
         }
         return trasposed;
