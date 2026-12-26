@@ -127,4 +127,23 @@ public:
         }
         return sumBias;
     }
+    // Can change based on nonlinear function
+    Tensor relu_deriv() const {
+        Tensor result(rows, cols);
+        for (int i = 0; i < data.size(); i++) {
+            if(data[i]>0.0){
+                result.data[i] = 1.0;
+            }else{
+                result.data[i]=0.0;
+            }
+        }
+        return result;
+    }
+
+    int getRows(){
+        return rows;
+    }
+    int getColumns(){
+        return cols;
+    }
 };
