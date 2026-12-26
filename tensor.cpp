@@ -142,6 +142,9 @@ public:
         }
         return result;
     }
+    std::vector<double> to_list() const {
+    return data;
+}   
 
     int getRows(){
         return rows;
@@ -167,6 +170,7 @@ PYBIND11_MODULE(tensor, m) {
         .def("addBias", &Tensor::addBias)
         .def("getRows", &Tensor::getRows)
         .def("getCols", &Tensor::getCols)
+        .def("to_list", &Tensor::to_list)
 
         .def("__matmul__", [](const Tensor& a, const Tensor& b) { return a * b; }) 
         .def("__sub__", &Tensor::operator-)
