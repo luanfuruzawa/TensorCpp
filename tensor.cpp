@@ -2,6 +2,9 @@
 #include <vector>
 #include <stdexcept>
 #include <random>
+#include <pybind11/pybind11.h>
+#include <pybind11/stl.h>
+
 
 void printMatrix(int rows, int cols, std::vector<double> data);
 class Tensor
@@ -143,7 +146,29 @@ public:
     int getRows(){
         return rows;
     }
-    int getColumns(){
+    int getCols(){
         return cols;
     }
 };
+namespace py = pybind11;
+
+PYBIND11_MODULE(tensor, m) {
+    py::class_<Tensor>(m, "Tensor")
+        .def(py::init<int, int, const std::vector<double>&>())
+        .def(py::init<int, int>())
+        
+        .def("printMatrix", &Tensor::printMatrix)
+        .def("transpose", &Tensor::transpose)
+        .def("multElementByElement", &Tensor::multElementByElement)
+        .def("nonLinearization", &Tensor::nonLinearization)
+        .def("relu_deriv", &Tensor::relu_deriv)
+        .def("randomMatrix", &Tensor::randomMatrix)
+        .def("sumColumns", &Tensor::sumColumns)
+        .def("addBias", &Tensor::addBias)
+        .def("getRows", &Tensor::getRows)
+        .def("getCols", &Tensor::getCols)
+
+        .def("__matmul__", [](const Tensor& a, const Tensor& b) { return a * b; }) 
+        .def("__sub__", &Tensor::operator-)
+        .def("__mul__", [](const Tensor& a, double s) { return a * s; });
+}
